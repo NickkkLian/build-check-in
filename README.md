@@ -2,7 +2,7 @@
 
 **Ask about the work behind the app.** For instructors who teach teens to code.
 
-Build Check-in helps a coding instructor who teaches teens turn a student's build history (project versions and their AI chat log) into questions about specific moments in the work, a cited instructor key, and a private account of what the AI did. After the instructor supplies the student's answers, it drafts a five-line family note and returns the student's own words in build order for a project showcase. It also makes classroom debugging drills when the family has agreed, and a class list of each student's unresolved errors.
+Build Check-in turns a student's build history (project versions and their AI chat log) into questions about specific moments in the work, a cited instructor key, and a private account of what the AI did. After the instructor supplies the student's answers, it drafts a five-line family note and returns the student's own words in build order for a project showcase. It also makes classroom debugging drills when the family has agreed, and a class list of each student's unresolved errors.
 
 A question it wrote for a fictional student, Leo, from his build history:
 
@@ -24,7 +24,7 @@ Read build-checkin/examples/. For the class list, fill build-checkin/class-list-
 
 Download build-checkin.zip from this project and unzip it. Copy the enclosed build-checkin folder into your Claude Code skills directory, typically ~/.claude/skills/. Invoke /build-checkin and specify step 1, step 2, debug drill, or class list. The same skill folder is also included directly in this repository.
 
-Python 3.9 or newer is needed for the helpers, with git available for git histories. Helpers use the standard library. Run commands from the installed build-checkin folder. Fill context-template.json with the confirmation that an adult runs the skill, the project context and the classroom agreement (the family's permission to use a bug in class). Supply only paths you intend the extractor to read. Keep histories and outputs in a private working directory.
+Python 3.9 or newer is needed for the helpers, with git available for git histories. Helpers use the standard library. Run commands from the installed build-checkin folder. Fill context-template.json with the confirmation that an adult runs the skill, the project context and the classroom agreement (the family's permission to use a bug in class). Supply only paths you intend the extractor to read.
 
 ```sh
 python3 scripts/extract_history.py PROJECT --context CONTEXT.json --session SESSION.jsonl --out PRIVATE/history.json
