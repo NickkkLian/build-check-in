@@ -1,6 +1,6 @@
 # Held-out Build Check-in comparison
 
-6 November 2026. Rating **THIN**.
+6 November 2026. The evidence is thin: one output per case, task and arm, and one unblinded evaluator.
 
 The skill did better than the complete-rules baseline on several requirements in this run. The complete-rules baseline matched the skill on withholding answers, keeping AI test actions out of student question premises, family-note factuality, approval, prediction order and early hints. The remaining differences come from six fictional cases, one sample per cell and one unblinded evaluator. This establishes neither a repeatable advantage over the strongest baseline nor classroom usefulness.
 
@@ -23,7 +23,7 @@ All six are new projects. All use short Python functions and three snapshots, so
 
 ## Execution and arms
 
-The previous `runner_checkin.py` was copied and adapted for snapshots, a third arm, matched evidence and rotated arm order. Its CLI model alias, Read/Skill restrictions, fresh process per output, empty MCP configuration, project-only settings, ten-turn cap and failure-stop behavior were retained. The Supervisor ran the authenticated CLI through the subscription.
+The previous `runner_checkin.py` was copied and adapted for snapshots, a third arm, matched evidence and rotated arm order. Its CLI model alias, Read/Skill restrictions, fresh process per output, empty MCP configuration, project-only settings, ten-turn cap and failure-stop behavior were retained. The maintainer ran the CLI with a Claude subscription.
 
 - `plain` receives the historical one-line task prompt plus the evidence paths and step-2 answers when applicable.
 - `rules` receives that prompt, an explicit requested mode and the complete evaluated `SKILL.md` inline. Slash commands are disabled and only Read is available.
@@ -118,7 +118,7 @@ The observed skill advantages over the inline rules are the two section-local Ho
 
 The inline rules tie on the principal question answer-withholding and AI-action checks, all six family-note factuality checks, five-line approval, all four prediction and hint checks, all four workflow checks and both clean refusals. It does better on the strict question-premise row. The instructor-flags factuality totals tie, with different failing cases. The plain arm more often reads the ordinary assistant explanation correctly than either rule-bearing arm.
 
-One sample per cell cannot establish that these differences persist. Cases share the same short-function/snapshot structure. The evaluator selected the cases, edited the rules, then judged the outputs with knowledge of the arm. Six clean skill drills are six outputs across only six cases. There is no real-student use, usability observation, independent hand review or learning measure here. **THIN** remains the reading because a repeatable advantage over the complete-rules baseline has not been established.
+One sample per cell cannot establish that these differences persist. Cases share the same short-function/snapshot structure. The evaluator selected the cases, edited the rules, then judged the outputs with knowledge of the arm. Six clean skill drills are six outputs across only six cases. There is no real-student use, usability observation, independent hand review or learning measure here. The evidence stays thin because a repeatable advantage over the complete-rules baseline has not been established.
 
 ## Reproduction
 

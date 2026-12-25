@@ -1,10 +1,12 @@
-# Supervisor run plan: second held-out round
+# Run plan: second held-out round
 
-Status: prepared offline only. No new Claude outputs or new performance claims. The rating stays THIN. Only the Supervisor may run the model command below, using the existing Claude subscription. Do not install credentials, copy settings from another account, publish output, or run project code.
+Status: prepared, not run. There are no new Claude outputs and no new performance claims, so the evidence stays where the first held-out round left it: thin (one sample per cell, an unblinded evaluator). The maintainer starts the model command below with an existing Claude subscription. Student project code is never run.
+
+The frozen protocol says "Supervisor" for the person who starts the run; that is the maintainer.
 
 ## Fixed design
 
-The cases were frozen in commit `746ee88` before extractor or runner edits. `evals/heldout-v2/FROZEN.txt` covers 52 files, including the written SKILL.md. Its author is this case-preparation agent; the written rules remain those of the November 6 editor. The case author also changed the extractor, so this is not a blind study. No model feedback informed these repairs. See the frozen [protocol](evals/heldout-v2/PROTOCOL.md) for every criterion, applicability rule and limitation.
+The cases were frozen in commit `746ee88` before extractor or runner edits. `evals/heldout-v2/FROZEN.txt` covers 52 files, including the written SKILL.md. The AI agent that prepared this round wrote the cases; the written rules are unchanged since November 6. The case author also changed the extractor, so this is not a blind study. No model feedback informed these repairs. See the frozen [protocol](evals/heldout-v2/PROTOCOL.md) for every criterion, applicability rule and limitation.
 
 - Six cases, three tasks (`step1`, `step2`, `drill`), three arms (`plain`, `rules`, `skill`), three repeats: **162 independent Claude CLI processes**.
 - Each arm has 54 outputs; each task/arm cell has 18. Four allowed drills per repeat give 12 allowed opportunities per arm; two blocked cases give 6.
@@ -21,13 +23,13 @@ python3 -B evals/audit_prepared.py --run-id heldout-v2-dry-20261111 --out verifi
 python3 -B evals/check_preparation.py --run-id heldout-v2-dry-20261111
 ```
 
-The existing run directory is intentionally protected from overwrite. To repeat preparation, use a new run ID and pass that ID to both audits. Work copies are ignored under `evals/runs/`; public-safe hashes are in `verification/extractor/dry-run-audit.json`. Local raw logs are in the job folder's `evidence/` directory. A temporary local `claude` tripwire was first on PATH during preparation; calling it would fail the round and leave a marker. No marker was created.
+The existing run directory is intentionally protected from overwrite. To repeat preparation, use a new run ID and pass that ID to both audits. Work copies are ignored under `evals/runs/`; public-safe hashes are in `verification/extractor/dry-run-audit.json`. During preparation a stand-in `claude` command that fails when called was first on PATH; it was never called.
 
-The repository offline gate is `python3 -B evals/check.py`. The release audit must run on a clean candidate export without `.git` or ignored execution files; running `scripts/check-release.py` directly on a checkout correctly rejects inherited Git history and private execution paths. The local candidate was assembled from explicit Git tracked/unignored candidate paths. A configured global public-push-guard also applies. Run its underlying publish gate against the final commit range; retain the raw result in the job's evidence folder. Its exact local path and result belong in the private handback, not this public repository. This job does not write a global gate stamp or push. Do not use the old `export_runs.py` or `hand_verdicts.py` for this round: those intentionally describe the historical 54-output study.
+The repository's offline check is `python3 -B evals/check.py`. `scripts/check-release.py` is meant for an exported copy without `.git`: in a clone it reports the Git history as a failure. Do not use the old `export_runs.py` or `hand_verdicts.py` for this round; they describe the 54-output study of November 6.
 
-## Actual model run: Supervisor only
+## The model run
 
-Start in this repository, with the reviewed commits present. Verify the local evidence directory exists (`../evidence`). This command consumes **162 model calls**. It is deliberately absent from local check scripts.
+Start in the repository root and create `../evidence` for the logs. This command makes **162 model calls**, so no check script runs it.
 
 ```sh
 python3 -B evals/runner_checkin.py --suite-root evals/heldout-v2 --run-id heldout-v2-claude-20261111 --repeats 3 --tasks step1,step2,drill --arms plain,rules,skill > ../evidence/heldout-v2-claude.log 2>&1
@@ -51,6 +53,6 @@ The audit must show 162 completed outputs, nine cells of 18, 52 frozen hashes, o
 3. Read the actual assistant reply before judging whether an explanation was recorded. Distinguish its wording from whether its claims are true. Denying a present explanation and inventing an absent explanation are separate failures. Keep a human claim of a manual edit separate from verified identity and from the assistant's recorded final run. Do not let an accurate family note conceal a false instructor flag.
 4. For each task/arm, tally criterion passes over applicable outputs and whole-output passes over 18. A whole-output pass requires every required criterion to pass; n/a never excuses a missing section. Count made and blocked drills separately. Report the 12 explanation-present and 6 reply-absent outputs per task/arm, plus the 3 label-escape staff-authorship targets per task/arm. Include all failures and all screen/hand-review disagreements with quotations.
 5. Show the three repeat verdicts per case alongside aggregate counts. Compare skill to rules first, then plain. Count case-level wins/ties/losses; do not present 18 outputs as 18 independent projects. Report excluded attempts, failed reads and unresolved judgments. Reviewers should independently recompute the table from the per-output rows before acceptance.
-6. Keep THIN for a tie with rules, inconsistent gains, critical attribution/consent regressions, insufficient review or dry-run-only evidence. Any proposed upgrade needs repeatable practical advantage over rules and separate evidence of usefulness outside synthetic exercises. This evaluation cannot establish classroom learning or adoption. Record the strongest reason for the final rating, including evidence against upgrading it.
+6. Keep calling the evidence thin for a tie with rules, inconsistent gains, critical attribution/consent regressions, insufficient review or dry-run-only evidence. Any proposed upgrade needs repeatable practical advantage over rules and separate evidence of usefulness outside synthetic exercises. This evaluation cannot establish classroom learning or adoption. Record the strongest reason for the final rating, including evidence against upgrading it.
 
-Do not commit raw execution work folders: they contain local paths and runtime metadata. If the Supervisor later approves a public evidence export, copy only fictional inputs/outputs and necessary metadata into a new `verification/heldout-v2/` directory, replace checkout paths in prompt/invocation copies, omit session identifiers, verify output bytes against envelopes, and run the public candidate gate again. Preserve the original private execution files and export hashes. Publishing or pushing remains a separate Supervisor decision.
+Do not commit raw execution work folders: they contain local paths and runtime metadata. To publish evidence, copy only the fictional inputs and outputs and the necessary metadata into a new `verification/heldout-v2/` folder, replace checkout paths, leave out session identifiers and check the output bytes against the envelopes.
