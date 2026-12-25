@@ -16,21 +16,35 @@ A question it wrote for a fictional student, Leo, from his build history:
 
 Leo's fictional Pixel Hop game restores a score of 5, then displays 51 after a hop. The history records an AI edit that failed and Leo's report of a later hand edit. Step 1 gives the instructor the question quoted at the top of this page, from a recorded model run on the fictional fixture.
 
-The instructor key links it to the recorded edit and failing result. Leo writes his own answer. The bundled step2-answers.md and step2-output.md illustrate how an instructor supplies answers and receives a family note draft. Step-2 and drill examples were written by hand. The questions and key are real model output on this fictional history. All example people and projects are fictional.
+The instructor key links it to the recorded edit and failing result. Leo writes his own answer. The bundled `step2-answers.md` and `step2-output.md` illustrate how an instructor supplies answers and receives a family note draft. Step-2 and drill examples were written by hand. The questions and key are real model output on this fictional history. All example people and projects are fictional.
 
-Read build-checkin/examples/. For the class list, fill build-checkin/class-list-template.json and run scripts/class_list.py with its path. It prints cited unresolved failures, unchanged versions, repeated errors and returned-answer counts in manifest order.
+The files are in [`build-checkin/examples/`](build-checkin/examples/).
+
+To see the first step run on a fictional history, from a clone of this repository (Python 3.9 or newer, no packages):
+
+```sh
+python3 build-checkin/scripts/extract_history.py evals/fixtures/gallery-case/project \
+  --snapshots evals/fixtures/gallery-case/snapshots \
+  --session evals/fixtures/gallery-case/session.jsonl \
+  --context evals/checkin/gallery-case/context.json \
+  --out ../gallery-history.json
+```
+
+It prints `Extracted 4 versions, 3 USER turns; consent missing. Private history: ../gallery-history.json` and writes that file, the history the skill reads.
+
+For the class list, copy `build-checkin/class-list-template.json`, fill in the path of each extracted history and run `python3 build-checkin/scripts/class_list.py` with the path of your copy. It prints cited unresolved failures, unchanged versions, repeated errors and returned-answer counts in manifest order.
 
 ## Install for Claude Code
 
-Download build-checkin.zip from this project and unzip it. Copy the enclosed build-checkin folder into your Claude Code skills directory, typically ~/.claude/skills/. Invoke /build-checkin and specify step 1, step 2, debug drill, or class list. The same skill folder is also included directly in this repository.
+Download [build-checkin.zip](build-checkin.zip) and unzip it. Copy the enclosed `build-checkin` folder into your Claude Code skills directory, typically `~/.claude/skills/`. Start a new session, invoke `/build-checkin` and specify step 1, step 2, debug drill, or class list. The same skill folder is also included directly in this repository.
 
-Python 3.9 or newer is needed for the helpers, with git available for git histories. Helpers use the standard library. Run commands from the installed build-checkin folder. Fill context-template.json with the confirmation that an adult runs the skill, the project context and the classroom agreement (the family's permission to use a bug in class). Supply only paths you intend the extractor to read.
+Python 3.9 or newer is needed for the helpers, with git available for git histories. Helpers use the standard library. Run the command below from the installed `build-checkin` folder. Fill `context-template.json` with the confirmation that an adult runs the skill, the project context and the classroom agreement (the family's permission to use a bug in class). Supply only paths you intend the extractor to read.
 
 ```sh
 python3 scripts/extract_history.py PROJECT --context CONTEXT.json --session SESSION.jsonl --out PRIVATE/history.json
 ```
 
-A pasted USER/ASSISTANT chat or ordered snapshots can be supplied instead. SKILL.md documents the arguments.
+A pasted USER/ASSISTANT chat or ordered snapshots can be supplied instead. [SKILL.md](build-checkin/SKILL.md) documents the arguments.
 
 ## What it changes
 
@@ -54,7 +68,12 @@ The extractor reads only the paths you supply. It skips symlinks, dependencies a
 
 ## Local checks
 
-Run python3 scripts/check.py for archive and helper checks. Run python3 scripts/check-release.py --denylist PATH for the privacy and offline audit, using a private policy kept outside the release. Run sh verify-local.sh for browser interactions and 390/1440 layouts with installed headless Chromium. Reports are in verification/.
+```sh
+python3 scripts/check.py     # the archive and the helper scripts
+sh verify-local.sh           # browser interactions at 390 and 1440 px; needs Node and a headless Chromium (CHROME_PATH)
+```
+
+Reports are in [`verification/`](verification/).
 
 ## Licence
 
