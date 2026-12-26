@@ -69,7 +69,16 @@ with ZipFile(ROOT / 'build-checkin.zip') as archive:
 listed = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT,
                         capture_output=True, check=True).stdout.decode().split('\0')
 issues = []
-private_terms = ('Built' + ' Young', 'Nick' + ' Lian')
+# Two-word names that must not appear, kept as hashes so that this file does not name them.
+private_names = {'53cd2409f00d61d84aff3e56a82c251a0788ac1496d3a1ab7935657abae56d57',
+                 'bdd3e360fd54e5b7cface6b5c2b053e617f3999d8de26a5fbb04d5e3d75319d5'}
+
+
+def has_private_name(text):
+    words = re.findall(r'[a-z0-9]+', text.lower())
+    return any(hashlib.sha256(' '.join(pair).encode()).hexdigest() in private_names for pair in zip(words, words[1:]))
+
+
 for name in sorted(set(filter(None, listed))):
     path = ROOT / name
     if not path.is_file():
@@ -81,7 +90,7 @@ for name in sorted(set(filter(None, listed))):
             blobs += [(name + ' member ' + member, archive.read(member)) for member in archive.namelist()]
     for label, blob in blobs:
         text = blob.decode('utf-8', errors='replace')
-        if ('/' + 'Users' + '/') in text or any(term.lower() in text.lower() for term in private_terms):
+        if ('/' + 'Users' + '/') in text or has_private_name(text):
             issues.append({'file': label, 'rule': 'personal path or private name/organisation'})
         if re.search(r'https?://[^\s<>\x22\x27]*@[0-9]', text):
             issues.append({'file': label, 'rule': 'unencoded package version URL'})
