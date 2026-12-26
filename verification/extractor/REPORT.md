@@ -1,6 +1,6 @@
 # Extractor repair evidence
 
-11 November 2026. Status: deterministic repair verified; second model evaluation not run. Rating remains THIN.
+11 November 2026. Status: deterministic repair verified; second model evaluation not run. The evidence is still thin: one sample per case, task and arm, and one unblinded evaluator.
 
 ## Dropped assistant prose
 
@@ -29,10 +29,10 @@ This fixes misleading evidence, not a proven model recurrence rate. Whether Clau
 
 ## Checks and scope
 
-`evals/check_extractor.py` runs 12 regression tests. Before the repair, 10 test methods fail (13 failures including the four old-case subtests); two negative/preservation controls pass. After the repair all 12 pass. The full offline gate includes these tests, archive/helper checks, the original scorer controls and the historical evaluation audit. Old outputs and old frozen hashes are preserved.
+`evals/check_extractor.py` runs 12 regression tests. Before the repair, 10 test methods fail (13 failures including the four old-case subtests); two negative/preservation controls pass. After the repair all 12 pass. The full offline check, `evals/check.py`, includes these tests, archive/helper checks, the original scorer controls and the historical evaluation audit. Old outputs and old frozen hashes are preserved.
 
-The second set is frozen in `746ee88`: six different projects, three JavaScript and three Python, 52 hashed files including unchanged written rules. The existing runner now accepts a separate frozen suite without replacing old fixtures. The prepared round has 162 work copies and zero model outputs. The auditor checks every input copy, complete task/arm/repeat coverage, expected-answer isolation, unchanged helper/rule copies and reply preservation. Mutation controls confirm it rejects a changed input and an expectation file placed in model input. The scorer recognises new assistant citations, including invalid references.
+The second set is frozen in `746ee88`: six different projects, three JavaScript and three Python, 52 hashed files including unchanged written rules. The existing runner now accepts a separate frozen suite without replacing old fixtures. The prepared round has 162 work copies and zero model outputs. The audit script, `evals/audit_prepared.py`, checks every input copy, complete task/arm/repeat coverage, expected-answer isolation, unchanged helper/rule copies and reply preservation. Mutation controls confirm it rejects a changed input and an expectation file placed in model input. The scorer recognises new assistant citations, including invalid references.
 
-The downloadable ZIP is rebuilt from the repaired package. No UI files changed. Browser rendering was not rerun. The clean-export release audit and repository public-candidate scan check public files, including ZIP members. No push, deployment, external data write or model execution occurred.
+The downloadable ZIP is rebuilt from the repaired package. No UI files changed. Browser rendering was not rerun. `scripts/check-release.py`, run on a copy without Git history, and the file scan in `evals/check.py` check the published files, including ZIP members. No model was run for this repair.
 
-See [RUN-PLAN.md](../../RUN-PLAN.md) for exact model commands, counts, failure handling, hand-counting and rating criteria. Synthetic fixtures, unblinded implementation work, unknown human speakers and no new model outcomes remain explicit limitations.
+See [RUN-PLAN.md](../../RUN-PLAN.md) for exact model commands, counts, failure handling, hand-counting and the criteria for judging the evidence. Synthetic fixtures, unblinded implementation work, unknown human speakers and no new model outcomes remain explicit limitations.

@@ -16,7 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evals"))
 sys.dont_write_bytecode = True
-from runner import ignore, raw_evidence  # noqa: E402  (shared with the Build Story suite)
+from runner import ignore, raw_evidence  # noqa: E402  (shared with an earlier skill's evaluation)
 from frozen_inputs import verify as verify_frozen  # noqa: E402
 
 FIXTURES = ROOT / "evals/fixtures"
@@ -148,7 +148,7 @@ def main():
                     manifest["runs"].append({"case": name, "task": task, "arm": arm, "repeat": repeat, "relative_dir": relative.as_posix()})
                     (runroot / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
                     if not args.dry_run:
-                        # Supervisor only: no retries; stop on the first CLI failure or refused read.
+                        # A real run, started by the maintainer: no retries; stop on the first CLI failure or refused read.
                         try:
                             result = subprocess.run(command, input=prompt, cwd=work, capture_output=True, text=True, timeout=240)
                             (target / "stderr.txt").write_text(result.stderr)

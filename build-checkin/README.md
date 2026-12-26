@@ -44,7 +44,7 @@ first and last name (the last name is only used to keep it out), project name, a
 `classroom_drill_consent` for the drill. The check-in and family note do not need class-use agreement: the family note goes only
 to that child's own family, after your approval.
 
-The extractor is the one from Build Story (the earlier skill), plus the drill agreement and a list of failure
+The extractor comes from an earlier skill. Added here: the drill agreement, a list of failure
 records and recorded git version dates. It reads only the supplied paths, skips symlinks, dependencies, binaries and
 credential-like files, redacts common key and token patterns, and never loads git hooks
 or configs. Use a private output folder outside the project.

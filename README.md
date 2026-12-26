@@ -56,7 +56,7 @@ The same fictional histories, which the skill was revised on, went to Claude Son
 | Questions give away or hint at the fix | 36 of 36 | 0 of 36 |
 | Drill made without family agreement | 8 of 15 | 0 of 15 |
 
-On six new held-out fictional projects, the skill's debugging drills met every reviewed requirement 6 of 6 times; the same model given the complete written rules as a prompt managed 4 of 6 (questions: 2 of 6 against 1 of 6; family-note step: 3 of 6 against 1 of 6). All cases are fictional and written by the author; no real student history has been tested. Method, limits, remaining errors and the next round are in [verification/RESULTS.md](verification/RESULTS.md).
+On six new held-out fictional projects, the skill's debugging drills met every reviewed requirement 6 of 6 times; the same model given the complete written rules as a prompt managed 4 of 6 (questions: 2 of 6 against 1 of 6; family-note step: 3 of 6 against 1 of 6). All cases are fictional and written by the author; no real student history has been tested. Method, limits, remaining errors and the next round are in [verification/RESULTS.md](verification/RESULTS.md). The [protocol of the next round](evals/heldout-v2/PROTOCOL.md) is locked by the file hashes in [FROZEN.txt](evals/heldout-v2/FROZEN.txt), so it keeps its original wording: "Supervisor" there is the maintainer, who starts the model runs, "THIN" means that the evidence is too weak to claim an advantage over the written rules alone, and "this evaluation agent" is the AI agent that wrote the cases.
 
 ## Review and consent
 
